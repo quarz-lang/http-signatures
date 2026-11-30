@@ -60,7 +60,7 @@ class TimesTest < Test::Case
   end
 
   # `expected` at each of `ats`, strict and lenient.
-  def both(sig: String, cases: Hash[Int, String]) -> Void
+  def both(sig: String, cases: Hash[Int, String])
     [false, true].each do |lenient|
       cases.each { |at, expected| assert_equal(expected, outcome(sig, at, lenient), "at #{at - T}, lenient: #{lenient}") }
     end

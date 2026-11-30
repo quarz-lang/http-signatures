@@ -101,7 +101,7 @@ end
 class SignRoundTripTest < Test::Case
   def key -> Crypto::RSA::PrivateKey = Crypto::RSA::PrivateKey.from_pem(File.read("test/fixtures/draft_test_key.pem"))
 
-  def serving(public_key: Crypto::RSA::PublicKey, &: (String) -> Void) -> Void
+  def serving(public_key: Crypto::RSA::PublicKey, &: (String) -> Void)
     handler = HTTP.handler do |req|
       begin
         v = HTTPSignatures.verify(req) { |id| id.start_with?("key-") ? public_key : nil }
@@ -119,7 +119,6 @@ class SignRoundTripTest < Test::Case
         server.shutdown
       end
     end
-    nil
   end
 
   def test_round_trips

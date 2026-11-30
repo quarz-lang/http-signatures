@@ -268,7 +268,7 @@ module Verify
   # Raises [WrongHost] unless the request has one Host header and it is
   # one of `names`, compared as host names: case aside, and a default
   # port (`:443`, `:80`) the same as none (#18).
-  def self.check_host(headers: HTTP::Headers, names: Array[String]) -> Void
+  def self.check_host(headers: HTTP::Headers, names: Array[String])
     given = headers.all("host")
     host = given.size == 1 ? Verify.host_name(given[0]) : nil
     unless host && names.any? { |n| Verify.host_name(n) == host }
@@ -437,6 +437,5 @@ module Verify
         raise Expired.new("the signature was created too long ago")
       end
     end
-    nil
   end
 end

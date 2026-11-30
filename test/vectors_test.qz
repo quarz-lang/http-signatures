@@ -24,7 +24,7 @@ class VectorsTest < Test::Case
     HTTPSignatures.signing_string("POST", "/foo?param=value&pet=dog", headers, covered)
   end
 
-  def check(covered: Array[String], expected_string: String, signature: String) -> Void
+  def check(covered: Array[String], expected_string: String, signature: String)
     s = string(covered)
     assert_equal(expected_string, s)
     assert_equal(signature, Base64.encode(key.sign(s, :sha256)))

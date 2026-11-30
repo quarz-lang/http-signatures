@@ -48,7 +48,7 @@ class RangesTest < Test::Case
     one
   end
 
-  def both(h: HTTP::Headers, expected: String, what: String) -> Void
+  def both(h: HTTP::Headers, expected: String, what: String)
     [false, true].each { |l| assert_equal(expected, outcome(h, l), "#{what}, lenient: #{l}") }
   end
 
