@@ -388,7 +388,7 @@ module Verify
   # Raises `Expired` (or `MalformedSignature` for a time that does not
   # parse) unless the signature is valid at `now`.
   def self.check_times(headers: HTTP::Headers, covered: Array[String], created: String?, expires: String?,
-                       max_skew: Duration, now: Time, lenient: Bool = false) -> Void
+                       max_skew: Duration, now: Time, lenient: Bool = false)
     # (Times are compared with `now - max_skew` and `now + max_skew`, never
     # by a difference, which overflows for one centuries away; a value
     # outside the range a [Time] holds is decided by its side.)
