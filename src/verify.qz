@@ -355,7 +355,7 @@ module Verify
       if out.key?(name)
         raise MalformedSignature.new("the signature has a parameter twice") unless lenient
       else
-        out = out.put(name, value.to_s)
+        out = out.put(name, value.drain)
       end
       i += 1 while i < chars.size && (chars[i] == " " || chars[i] == "\t")
       break if i >= chars.size

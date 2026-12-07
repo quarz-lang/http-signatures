@@ -86,6 +86,6 @@ module Sign
       out << c
     end
     out << "\""
-    out.to_s
+    out.drain
   end
 end
